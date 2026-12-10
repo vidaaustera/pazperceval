@@ -134,6 +134,8 @@ img.ratio-hero,img.ratio-sq,img.ratio-taller{object-fit:cover}
 .catalogo .head{text-align:center;margin-bottom:44px}
 .catalogo .head .lead{margin:10px auto 0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+/* Si la última fila queda con una sola obra, va centrada en vez de suelta a la izquierda. */
+.grid .tile:last-child:nth-child(3n+1){grid-column:2}
 .tile{border-radius:6px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
 .tile img,.tile .ph{width:100%;height:100%}
 .tile .ph{border:0;border-radius:0}
@@ -177,6 +179,7 @@ footer .sep{margin:0 10px;color:var(--gold-soft)}
   section{padding:60px 0}
   .taller .cols,.contacto .cols{grid-template-columns:1fr;gap:34px}
   .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .grid .tile:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 7px);justify-self:center}
   .expos li{grid-template-columns:1fr}
   .expos .note{text-align:left}
   .header-in{justify-content:center;text-align:center}
