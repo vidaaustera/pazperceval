@@ -11,16 +11,21 @@
 <link rel="canonical" href="https://pazperceval.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Paz Perceval" />
+<meta property="og:locale" content="es_ES" />
 <meta property="og:title" content="Paz Perceval — La misma luz, otra mirada" />
 <meta property="og:description" content="Pinto la luz de Almería y el silencio del desierto. Abstraigo la materia mediterránea para que la obra sea espacio, memoria y tiempo suspendido." />
 <meta property="og:url" content="https://pazperceval.com/" />
-<meta property="og:image" content="https://web3.okx.com/cdn/nft/7896b601-f06d-4815-a8b5-399cb543e7a3.png?x-oss-process=image/format,webp/resize,w_1000/ignore-error,1" />
-<meta property="og:image:alt" content="Dark abstract Templar painting, obra de Paz Perceval" />
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/vidaaustera/web-imagenes@main/Paz/abstraccion-2.JPG" />
+<meta property="og:image:width" content="1147" />
+<meta property="og:image:height" content="716" />
+<meta property="og:image:alt" content="Obra abstracta de Paz Perceval en tonos violetas y rosas" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Paz Perceval — La misma luz, otra mirada" />
 <meta name="twitter:description" content="Pinto la luz de Almería y el silencio del desierto. Abstraigo la materia mediterránea para que la obra sea espacio, memoria y tiempo suspendido." />
-<meta name="twitter:image" content="https://web3.okx.com/cdn/nft/7896b601-f06d-4815-a8b5-399cb543e7a3.png?x-oss-process=image/format,webp/resize,w_1000/ignore-error,1" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232b2620'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23d9b96a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+<meta name="twitter:image" content="https://cdn.jsdelivr.net/gh/vidaaustera/web-imagenes@main/Paz/abstraccion-2.JPG" />
+<meta name="twitter:image:alt" content="Obra abstracta de Paz Perceval en tonos violetas y rosas" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/vidaaustera/web-imagenes@main/apple-touch-icon.png" />
 <script>
 // Sustituye una imagen que aún no existe en GitHub por un hueco marcado con su nombre.
 // Definida en <head> porque el error de carga puede dispararse antes de leer el final del documento.
@@ -37,12 +42,23 @@ function ph(el){
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "VisualArtist",
-  "name": "Paz Perceval",
-  "url": "https://pazperceval.com/",
-  "description": "Artista almeriense, nieta del pintor Jesús de Perceval. Pintura abstracta con elementos figurativos, con los colores de Perceval, sus soles y sus tonos.",
-  "knowsAbout": ["Pintura abstracta", "Técnica mixta", "Pigmentos minerales"],
-  "contactPoint": { "@type": "ContactPoint", "email": "contacto@pazperceval.com", "contactType": "consultas y adquisición" }
+  "@graph": [
+    {
+      "@type": "VisualArtist",
+      "name": "Paz Perceval",
+      "url": "https://pazperceval.com/",
+      "description": "Artista almeriense, nieta del pintor Jesús de Perceval. Pintura abstracta con elementos figurativos, con los colores de Perceval, sus soles y sus tonos.",
+      "knowsAbout": ["Pintura abstracta", "Técnica mixta", "Pigmentos minerales"],
+      "contactPoint": { "@type": "ContactPoint", "email": "contacto@pazperceval.com", "contactType": "consultas y adquisición" }
+    },
+    {
+      "@type": "WebSite",
+      "name": "Paz Perceval",
+      "url": "https://pazperceval.com/",
+      "inLanguage": "es",
+      "author": { "@type": "Person", "name": "Paz Perceval" }
+    }
+  ]
 }
 </script>
 <style>
@@ -168,6 +184,14 @@ footer .sep{margin:0 10px;color:var(--gold-soft)}
 @media (max-width:480px){
   .grid{grid-template-columns:1fr}
 }
+/* Visor: al tocar una imagen se agranda, sin llegar a pantalla completa (los bordes no están rematados). */
+.lb{position:fixed;inset:0;background:rgba(22,17,12,.92);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;box-sizing:border-box}
+.lb.open{display:flex}
+.lb figure{margin:0;max-width:min(860px,92vw);text-align:center}
+.lb img{max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.55);cursor:zoom-out;background:#efe7d8}
+.lb figcaption{color:#f3ead9;margin-top:14px;font-size:15px;line-height:1.5}
+.lb-close{position:absolute;top:12px;right:16px;background:none;border:0;color:#f3ead9;font-size:36px;line-height:1;cursor:pointer;padding:10px}
+img.ph-img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -309,6 +333,25 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
   var body='Nombre: '+n+'\nCorreo: '+m+'\n\n'+t;
   window.location.href='mailto:contacto@pazperceval.com?subject='+encodeURIComponent('Consulta — Paz Perceval')+'&body='+encodeURIComponent(body);
 });
+
+// Visor: al tocar una imagen se agranda (sin pantalla completa).
+(function(){
+  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  function open(src,alt){img.src=src;img.alt=alt||'';cap.textContent=alt||'';lb.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){lb.classList.remove('open');img.removeAttribute('src');document.body.style.overflow='';}
+  document.querySelectorAll('img.ph-img').forEach(function(el){
+    el.addEventListener('click',function(){if(el.complete&&el.naturalWidth>0){open(el.currentSrc||el.src,el.alt);}});
+  });
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===img){close();}});
+  document.getElementById('lb-close').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+})();
 </script>
+
+<!-- Visor de imágenes -->
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-close" id="lb-close" aria-label="Cerrar">×</button>
+  <figure><img id="lb-img" alt="" /><figcaption id="lb-cap"></figcaption></figure>
+</div>
 </body>
 </html>
