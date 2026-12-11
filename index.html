@@ -191,6 +191,7 @@ footer .sep{margin:0 10px;color:var(--gold-soft)}
 }
 @media (max-width:480px){
   .grid{grid-template-columns:1fr}
+  .grid .tile:last-child{grid-column:auto;max-width:none;justify-self:stretch}
 }
 /* Visor: al tocar una imagen se agranda, sin llegar a pantalla completa (los bordes no están rematados). */
 .lb{position:fixed;inset:0;background:rgba(22,17,12,.92);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;box-sizing:border-box}
