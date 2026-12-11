@@ -68,6 +68,9 @@ nav a.active{border-bottom:1px solid var(--gold);padding-bottom:2px}
 .bio h1{font-size:clamp(40px,6vw,60px);margin:16px 0 30px}
 .bio p{font-size:20px;margin-bottom:22px}
 .bio .discreet{margin-top:34px;padding-top:22px;border-top:1px solid var(--gold-soft);font-style:italic;color:var(--muted);font-size:18px}
+.bio figure{margin:38px 0 8px}
+.bio figure img{width:100%;height:auto;border-radius:6px;cursor:zoom-in}
+.bio figcaption{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;color:var(--muted);margin-top:10px}
 
 /* Vitrina NFT */
 .nft-vitrina{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1080px;margin:0 auto;padding:8px 0}
@@ -126,6 +129,10 @@ footer .sep{margin:0 10px;color:var(--gold-soft)}
       <h1>Biografía</h1>
       <p><strong>Paz Perceval</strong> es una artista almeriense, nieta del pintor Jesús de Perceval. Su pintura es abstracta, con elementos figurativos y siempre con un tono abstracto, y en ella se conservan los colores de Perceval, los soles que él pintaba, los tonos de su obra.</p>
       <p>Nació entre pinceles y pigmentos, en el seno familiar del maestro, y esa raíz es el cimiento de su voz propia: transforma la luz del Mediterráneo en una abstracción serena, elaborando en su taller sus propios aglutinantes con cal, ceniza y tierra.</p>
+      <figure>
+        <img src="https://cdn.jsdelivr.net/gh/vidaaustera/web-imagenes@main/Paz/pazperceval-pinceles.jpeg" alt="Paz Perceval, de joven, en el taller de Jesús de Perceval" loading="lazy" />
+        <figcaption>Paz Perceval, de joven, en el taller de Jesús de Perceval.</figcaption>
+      </figure>
       <p class="discreet">Acompañada por VA Studio / Vida Austera en la gestión y la digitalización de su obra.</p>
     </div>
   </section>
@@ -182,7 +189,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
   function open(src,alt){img.src=src;img.alt=alt||'';cap.textContent=alt||'';lb.classList.add('open');document.body.style.overflow='hidden';}
   function close(){lb.classList.remove('open');img.removeAttribute('src');document.body.style.overflow='';}
-  document.querySelectorAll('.nft-card img').forEach(function(el){
+  document.querySelectorAll('.nft-card img, .bio figure img').forEach(function(el){
     el.addEventListener('click',function(){if(el.complete&&el.naturalWidth>0){open(el.currentSrc||el.src,el.alt);}});
   });
   lb.addEventListener('click',function(e){if(e.target===lb||e.target===img){close();}});
@@ -195,7 +202,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.nft-card').forEach(function(el,i){el.style.transitionDelay=(i*120)+'ms';el.classList.add('reveal');io.observe(el);});
-  document.querySelectorAll('.bio p,section h2,.nft-head').forEach(function(el){el.classList.add('reveal');io.observe(el);});
+  document.querySelectorAll('.bio p,.bio figure,section h2,.nft-head').forEach(function(el){el.classList.add('reveal');io.observe(el);});
 });
 </script>
 
